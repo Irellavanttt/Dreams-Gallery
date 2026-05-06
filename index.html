@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dream-Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<button class="button" id="about-btn">About</button>
+<button class="button" id="post-btn">Post your dream!</button>
+
+<div id="overlay"></div>
+<div id="upload-div">
+  <h2>Share your dream ✦</h2>
+  <div><label for="dream-title">Title</label><input type="text" id="dream-title" placeholder="Give your dream a name…"></div>
+  <div><label for="dream-text">Dream</label><textarea id="dream-text" placeholder="Describe your dream…"></textarea></div>
+  <div>
+    <label>Cloud colour</label>
+    <div class="color-row">
+      <label class="color-option"><input type="radio" name="cc" value="white" checked><div class="swatch sw-w"></div>White</label>
+      <label class="color-option"><input type="radio" name="cc" value="grey"><div class="swatch sw-g"></div>Grey</label>
+      <label class="color-option"><input type="radio" name="cc" value="black"><div class="swatch sw-b"></div>Dark</label>
+    </div>
+  </div>
+  <div>
+    <label>Pick your cloud</label>
+    <div class="carousel" id="carousel"></div>
+    <div class="arrows"><button class="arr" id="prev">◀ Prev</button><button class="arr" id="next">Next ▶</button></div>
+  </div>
+  <div id="upload-footer">
+    <button id="close-btn">✕ Close</button>
+    <button class="button" id="upload-btn">Upload dream</button>
+  </div>
+</div>
+
+<div id="detail-overlay"></div>
+<div id="detail-box">
+  <button id="detail-close">✕ Close</button>
+  <div class="preview"><img id="d-img" src="" alt="cloud"></div>
+  <h3 id="d-title"></h3>
+  <p id="d-body"></p>
+  <div class="meta" id="d-meta"></div>
+</div>
+<div id="about-box">
+  <button id="about-close">✕ Close</button>
+  <h3>About Dream Gallery</h3>
+  <p>Share your dreams in cloud form and browse other people’s stories. Select a cloud, write a dream, and your post will appear here with the time it was uploaded.</p>
+</div>
+
+<div class="scene" id="scene"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

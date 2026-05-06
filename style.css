@@ -1,0 +1,424 @@
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%
+    }
+
+    body {
+      background: rgb(94, 161, 255);
+      transition: background 0.6s ease;
+      font-family: Georgia, serif;
+      position: relative
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      opacity: .5;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(5, 18, 50, .55) 100%);
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      min-height: 100vh;
+      z-index: 1
+    }
+
+    .cloud {
+      position: absolute;
+      animation: bob var(--dur) ease-in-out infinite var(--delay);
+      cursor: pointer
+    }
+
+    .cloud img {
+      width: var(--size);
+      height: var(--size);
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 8px 24px rgba(20, 60, 140, .35));
+      opacity: var(--opacity);
+      transition: filter .2s, transform .2s
+    }
+
+    .cloud:hover img {
+      filter: drop-shadow(0 12px 32px rgba(20, 60, 140, .55));
+      transform: scale(1.04)
+    }
+
+    @keyframes bob {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(var(--bob-height, -20px))
+      }
+    }
+
+    .button {
+      background: #FFCC4C;
+      color: #000;
+      border-radius: 8px;
+      border: 2px solid #000;
+      font-family: "Henny Penny";
+      padding: 10px;
+      cursor: pointer
+    }
+
+    .button:hover {
+      background: #f7dc98
+    }
+
+    #about-btn {
+      position: fixed;
+      top: 10px;
+      left: 20px;
+      z-index: 300;
+    }
+
+    #post-btn {
+      position: fixed;
+      top: 65px;
+      left: 18px;
+      letter-spacing: .01em;
+      z-index: 300
+    }
+
+    #overlay,
+    #detail-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 18, 50, .45);
+      z-index: 200;
+      backdrop-filter: blur(2px)
+    }
+
+    #overlay.on,
+    #detail-overlay.on {
+      display: block
+    }
+
+    #detail-overlay {
+      z-index: 400;
+      background: rgba(5, 18, 50, .5);
+      backdrop-filter: blur(3px)
+    }
+
+    #upload-div {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 300;
+      width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px 28px 22px;
+      background: #FFCC4C;
+      border-radius: 8px;
+      border: 2px solid #000;
+      font-family: Georgia, serif;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    #upload-div.on {
+      display: flex
+    }
+
+    #upload-div h2 {
+      font-size: 1.4rem
+    }
+
+    #upload-div label {
+      font-size: .85rem;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    #dream-title,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 2px solid #000;
+      background: #fff9e6
+    }
+
+    #dream-title {
+      font-family: "Henny Penny";
+      font-size: .95rem
+    }
+
+    textarea {
+      height: 130px;
+      font-family: Georgia, serif;
+      font-size: .9rem;
+      resize: vertical
+    }
+
+    .color-row {
+      display: flex;
+      gap: 18px;
+      align-items: center
+    }
+
+    .color-option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-size: .75rem
+    }
+
+    .color-option input {
+      display: none
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid #000;
+      transition: box-shadow .15s, transform .15s
+    }
+
+    .color-option input:checked+.swatch {
+      box-shadow: 0 0 0 3px #FFCC4C, 0 0 0 5px #000;
+      transform: scale(1.12)
+    }
+
+    .sw-w {
+      background: #fff
+    }
+
+    .sw-g {
+      background: #555
+    }
+
+    .sw-b {
+      background: #111
+    }
+
+    .carousel {
+      display: flex;
+      gap: 10px;
+      overflow: hidden;
+      min-height: 100px;
+      align-items: center
+    }
+
+    .slide {
+      flex: 0 0 calc(33.33% - 8px);
+      background: rgba(255, 255, 255, .15);
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: border-color .15s, background .15s
+    }
+
+    .slide img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain
+    }
+
+    .slide.on {
+      border-color: #000;
+      background: rgba(255, 255, 255, .35)
+    }
+
+    .arrows {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px
+    }
+
+    .arr {
+      background: rgba(255, 255, 255, .3);
+      border: 2px solid #000;
+      border-radius: 6px;
+      font-family: "Henny Penny";
+      font-size: .8rem;
+      padding: 3px 10px;
+      cursor: pointer
+    }
+
+    .arr:hover {
+      background: rgba(255, 255, 255, .55)
+    }
+
+    .arr:disabled {
+      opacity: .3;
+      cursor: default
+    }
+
+    #upload-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px
+    }
+
+    #close-btn {
+      background: none;
+      border: 2px solid #000;
+      border-radius: 8px;
+      font-family: "Henny Penny";
+      padding: 8px 14px;
+      cursor: pointer
+    }
+
+    #close-btn:hover {
+      background: rgba(0, 0, 0, .06)
+    }
+
+    #detail-box {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 500;
+      background: #FFCC4C;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 32px 30px 26px;
+      max-width: 420px;
+      width: 90%
+    }
+
+    #detail-box.on {
+      display: block
+    }
+
+    #detail-box .preview {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px
+    }
+
+    #detail-box .preview img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 18px rgba(20, 60, 140, .3))
+    }
+
+    #detail-box h3 {
+      font-family: "Henny Penny";
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      line-height: 1.3
+    }
+
+    #detail-box p {
+      font-size: .95rem;
+      line-height: 1.65;
+      color: #1a1a1a
+    }
+
+    #detail-box .meta {
+      font-size: .78rem;
+      color: #000;
+      margin-top: 14px
+    }
+
+    #about-box {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 500;
+      background: #FFCC4C;
+      border: 2px solid #000;
+      border-radius: 8px;
+      padding: 32px 30px 26px;
+      max-width: 420px;
+      width: 90%;
+      font-family: Georgia, serif;
+      color: #000;
+    }
+
+    #about-box.on {
+      display: block
+    }
+
+    #about-box h3 {
+      font-family: "Henny Penny";
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      line-height: 1.3
+    }
+
+    #about-box p {
+      font-size: .95rem;
+      line-height: 1.65;
+      color: #1a1a1a;
+    }
+
+    #about-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: 2px solid #000;
+      border-radius: 6px;
+      font-family: "Henny Penny";
+      font-size: .8rem;
+      padding: 4px 10px;
+      cursor: pointer
+    }
+
+    #about-close:hover {
+      background: rgba(0, 0, 0, .06)
+    }
+
+    #detail-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: 2px solid #000;
+      border-radius: 6px;
+      font-family: "Henny Penny";
+      font-size: .8rem;
+      padding: 4px 10px;
+      cursor: pointer
+    }
+
+    #detail-close:hover {
+      background: rgba(0, 0, 0, .06)
+    }
